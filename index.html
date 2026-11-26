@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>ClipVault — Save media you’re allowed to download</title>
+  <meta name="description" content="ClipVault helps you organize and download media you own or are authorized to save. Check supported direct media links in a clean, mobile-friendly workspace.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://YOUR-DOMAIN.example/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ClipVault — Your media, neatly saved">
+  <meta property="og:description" content="A simple workspace for media you own or have permission to download.">
+  <meta property="og:url" content="https://YOUR-DOMAIN.example/">
+  <style>
+    :root{color-scheme:light;--ink:#111;--muted:#686868;--line:#e8e8e8;--soft:#f6f6f6;--white:#fff;--max:1120px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--white);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-size:21px;font-weight:850;letter-spacing:-.8px;text-decoration:none;display:flex;align-items:center;gap:10px}
+    .mark{width:29px;height:29px;border:2px solid #111;border-radius:8px;display:grid;place-items:center;font-size:15px;font-weight:900}
+    .navlinks{display:flex;gap:25px;align-items:center;font-size:13px;color:#555}
+    .navlinks a{text-decoration:none}.navlinks a:hover{color:#000}
+    .pill{border:1px solid #111;border-radius:999px;padding:9px 15px;text-decoration:none;color:#111;font-size:13px;font-weight:650}
+    .hero{padding:76px 0 54px;text-align:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:#555;font-weight:700}
+    .dot{width:6px;height:6px;background:#111;border-radius:50%}
+    h1{font-size:clamp(39px,7vw,70px);line-height:1.02;letter-spacing:-3.7px;margin:23px auto 16px;max-width:850px}
+    .lead{color:var(--muted);max-width:590px;margin:0 auto;font-size:17px}
+    .tool{max-width:760px;margin:34px auto 0;text-align:left;border:1px solid #dedede;border-radius:17px;padding:9px;box-shadow:0 14px 45px rgba(0,0,0,.055)}
+    .inputrow{display:flex;gap:8px}
+    input[type=url]{min-width:0;flex:1;border:0;outline:0;padding:16px 14px;font:inherit;font-size:15px}
+    button{border:0;background:#111;color:#fff;border-radius:11px;padding:0 22px;font:inherit;font-weight:700;cursor:pointer;min-height:50px}
+    button:hover{background:#333}button:disabled{opacity:.45;cursor:not-allowed}
+    .consent{display:flex;align-items:flex-start;gap:9px;padding:10px 13px 6px;color:#666;font-size:12px}
+    .consent input{margin-top:4px;accent-color:#111}
+    .result{display:none;margin:12px 4px 3px;padding:15px;border-radius:12px;background:var(--soft);font-size:13px}
+    .result.show{display:block}.result strong{display:block;margin-bottom:4px}
+    .result a{font-weight:700}
+    .hint{font-size:11px;color:#777;text-align:center;margin-top:13px}
+    .adslot{margin:36px auto 0;max-width:970px;min-height:90px;border:1px dashed #d7d7d7;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#999;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+    .section{padding:64px 0;border-top:1px solid var(--line)}
+    .sectionhead{max-width:610px;margin-bottom:27px}
+    h2{font-size:30px;letter-spacing:-1.2px;line-height:1.15;margin:0 0 9px}
+    .sub{margin:0;color:var(--muted);font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .card{border:1px solid var(--line);border-radius:14px;padding:19px;min-height:145px}
+    .icon{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;font-weight:800;margin-bottom:16px}
+    .card h3{font-size:14px;margin:0 0 5px}.card p{font-size:12px;color:var(--muted);margin:0}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .stepnum{font-size:11px;color:#777;letter-spacing:1px;font-weight:800}
+    .steps h3{font-size:16px;margin:10px 0 5px}.steps p{font-size:13px;color:var(--muted);margin:0}
+    .notice{background:#f7f7f7;border-radius:15px;padding:22px;display:flex;gap:15px;align-items:flex-start}
+    .notice b{font-size:13px}.notice p{font-size:12px;color:#666;margin:4px 0 0}
+    .faq{max-width:780px}.faq details{border-top:1px solid var(--line);padding:17px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
+    summary{font-weight:700;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:15px}
+    summary:after{content:"+";font-size:19px;font-weight:400;color:#777}details[open] summary:after{content:"−"}
+    details p{font-size:13px;color:var(--muted);max-width:690px;margin:10px 0 0}
+    footer{border-top:1px solid var(--line);padding:27px 0;color:#777;font-size:12px}
+    .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footlinks{display:flex;gap:17px}.footlinks a{text-decoration:none}
+    @media(max-width:700px){.wrap{width:min(100% - 28px,var(--max))}header{height:62px}.navlinks{display:none}.hero{padding:58px 0 38px}h1{letter-spacing:-2.2px}.lead{font-size:15px}.inputrow{flex-direction:column}button{width:100%}.tool{padding:8px}.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr;gap:23px}.section{padding:48px 0}.adslot{min-height:80px;margin-top:25px}.notice{padding:17px}}
+    @media(max-width:380px){.grid{grid-template-columns:1fr}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"ClipVault",
+    "applicationCategory":"UtilitiesApplication",
+    "operatingSystem":"Any",
+    "description":"A mobile-friendly workspace for organizing and downloading media the user owns or is authorized to save.",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+  }
+  </script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="ClipVault home"><span class="mark">C</span>ClipVault</a>
+    <nav class="navlinks" aria-label="Main navigation"><a href="#how">How it works</a><a href="#platforms">Supported sources</a><a href="#faq">FAQ</a></nav>
+    <a class="pill" href="#tool">Open tool ↗</a>
+  </div>
+</header>
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow"><span class="dot"></span> Simple media workspace</span>
+    <h1>Your media.<br>Neatly saved.</h1>
+    <p class="lead">A clean place to check and save media files you own or have permission to download. No clutter, no confusing steps.</p>
+    <div class="tool" id="tool">
+      <div class="inputrow">
+        <input id="mediaUrl" type="url" inputmode="url" autocomplete="url" placeholder="Paste a direct media-file link…" aria-label="Direct media file URL">
+        <button id="checkBtn" type="button">Check link <span aria-hidden="true">→</span></button>
+      </div>
+      <label class="consent"><input id="permission" type="checkbox"> I own this media or have permission from the rights holder to download it.</label>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+    </div>
+    <p class="hint">ClipVault currently checks direct media-file URLs only. Platform-page extraction is not enabled.</p>
+    <div class="adslot" aria-label="Advertisement placeholder">Advertisement · 970 × 90</div>
+  </section>
+
+  <section class="section" id="platforms">
+    <div class="wrap">
+      <div class="sectionhead"><h2>Made for a simpler workflow.</h2><p class="sub">A familiar interface across the web. Platform logos below indicate where users may find media—not a promise that protected platform videos can be extracted.</p></div>
+      <div class="grid">
+        <article class="card"><div class="icon">▶</div><h3>YouTube</h3><p>Use the platform’s official download or sharing options where available.</p></article>
+        <article class="card"><div class="icon">◎</div><h3>Instagram</h3><p>Save your own content using Instagram’s official tools.</p></article>
+        <article class="card"><div class="icon">S</div><h3>Snapchat</h3><p>Export your own memories through Snapchat’s supported features.</p></article>
+        <article class="card"><div class="icon">r/</div><h3>Reddit</h3><p>Follow the creator’s permissions and Reddit’s applicable terms.</p></article>
+        <article class="card"><div class="icon">♪</div><h3>TikTok</h3><p>Use in-app saving when the creator and platform allow it.</p></article>
+        <article class="card"><div class="icon">↗</div><h3>Direct media links</h3><p>Check publicly accessible MP4, WebM, MP3 and other direct file URLs.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="sectionhead"><h2>Three steps. That's it.</h2><p class="sub">A deliberately lightweight experience, designed for phones first.</p></div>
+      <div class="steps">
+        <div><span class="stepnum">01 / PASTE</span><h3>Add a direct file link</h3><p>Paste a URL that points directly to a media file you’re allowed to save.</p></div>
+        <div><span class="stepnum">02 / CONFIRM</span><h3>Confirm your permission</h3><p>Tell us that you own the content or have authorization from its rights holder.</p></div>
+        <div><span class="stepnum">03 / SAVE</span><h3>Open or download</h3><p>If the URL is a supported direct file, your browser can open it or offer a download.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="notice"><div class="icon">i</div><div><b>Respect creators and platform rules.</b><p>ClipVault does not bypass DRM, access controls, private accounts, login walls, or platform restrictions. Do not download or redistribute copyrighted material without permission. This prototype does not fetch media from YouTube, Instagram, Snapchat, TikTok, Reddit, or other platform pages.</p></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sectionhead"><h2>Frequently asked questions</h2><p class="sub">Clear answers about what ClipVault can—and cannot—do.</p></div>
+      <div class="faq">
+        <details><summary>Is ClipVault free?</summary><p>This prototype is free to use. Hosting, domain registration, bandwidth and any production services may have costs.</p></details>
+        <details><summary>Can I paste a YouTube or Instagram page link?</summary><p>This prototype does not extract media from platform pages. Use each platform’s official save, export or download features, and only save content you are authorized to use.</p></details>
+        <details><summary>Which links can I check?</summary><p>Direct URLs ending in supported media extensions such as .mp4, .webm, .mp3, .m4a, .ogg, .wav or .mov. The remote server must also permit browser access.</p></details>
+        <details><summary>Why might a direct link not download?</summary><p>The host may block cross-origin access, require authentication, expire the link, or serve a different file type. ClipVault does not bypass those restrictions.</p></details>
+        <details><summary>Does ClipVault store my links?</summary><p>No. This static prototype does not send your URL to a server or store it in a database.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot"><span>© <span id="year"></span> ClipVault. Built for responsible saving.</span><div class="footlinks"><a href="#faq">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></div></div>
+</footer>
+<script>
+(() => {
+  const input = document.getElementById('mediaUrl');
+  const permission = document.getElementById('permission');
+  const result = document.getElementById('result');
+  const button = document.getElementById('checkBtn');
+  const allowed = new Set(['mp4','webm','mov','mp3','m4a','ogg','wav']);
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function show(title, message, link) {
+    result.replaceChildren();
+    const strong = document.createElement('strong'); strong.textContent = title;
+    const p = document.createElement('div'); p.textContent = message;
+    result.append(strong,p);
+    if (link) {
+      const a = document.createElement('a');
+      a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = 'Open media file in a new tab ↗';
+      result.append(document.createElement('br'),a);
+    }
+    result.classList.add('show');
+  }
+
+  button.addEventListener('click', () => {
+    result.classList.remove('show');
+    let parsed;
+    try { parsed = new URL(input.value.trim()); }
+    catch { show('Enter a valid URL', 'Paste a complete https:// direct media-file URL.'); return; }
+    if (!['https:','http:'].includes(parsed.protocol)) {
+      show('Unsupported link', 'Only standard web URLs are accepted.'); return;
+    }
+    if (!permission.checked) {
+      show('Permission confirmation required', 'Please confirm that you own this media or have permission from its rights holder.'); return;
+    }
+    const ext = parsed.pathname.split('.').pop().toLowerCase();
+    if (!allowed.has(ext)) {
+      show('This link is not a recognized direct media file', 'Try a direct .mp4, .webm, .mov, .mp3, .m4a, .ogg or .wav URL. Platform page links are not extracted.'); return;
+    }
+    show('Direct media link recognized', 'Your browser may open the file. Whether it can be saved depends on the remote host and its permissions.', parsed.href);
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') button.click(); });
+})();
+</script>
+</body>
+</html>
